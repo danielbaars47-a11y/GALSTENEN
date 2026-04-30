@@ -82,6 +82,12 @@ Integrate baseline omics and postoperative changes into a mechanistic model of p
 
 ## 6) Statistical analysis plan (collaborative draft)
 
+### 6.0 Statistical implementation environment
+
+- Primary analysis environment: **R (target version 4.4.1)**.
+- Two-sided significance threshold: **P < 0.05** for clinical/descriptive analyses.
+- Multiple testing in omics analyses: **Benjamini-Hochberg FDR adjustment**.
+
 ### 6.1 Baseline clinical analysis
 - Continuous: mean ± SD or median (IQR), as appropriate.
 - Categorical: n (%).

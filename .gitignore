@@ -1,4 +1,10 @@
-# Python
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+
+# Python (if used incidentally)
 __pycache__/
 *.py[cod]
 .venv/
