@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  lint-placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repo structure check
+        run: |
+          test -f README.md
+          test -f AGENTS.md
+          test -f GALSTENEN_research_outline.md

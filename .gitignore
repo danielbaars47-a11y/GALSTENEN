@@ -1,0 +1,25 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+
+# Python (if used incidentally)
+__pycache__/
+*.py[cod]
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and artifacts
+/data/raw/*
+!/data/raw/.gitkeep
+/results/models/*
+!/results/models/.gitkeep
+/results/logs/*
+!/results/logs/.gitkeep
+
+# OS/editor
+.DS_Store
+.vscode/
