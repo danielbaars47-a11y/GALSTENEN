@@ -1,0 +1,629 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>GALLSTONEY | Figures and tables</title>
+<style>
+:root {
+  --ink:#172e2c;
+  --teal:#16554d;
+  --soft:#54706a;
+  --line:#cdd7d2;
+  --paper:#fbfcf9;
+  --tint:#e7f0eb;
+  --serif:Georgia,'Times New Roman',serif;
+  color:var(--ink);
+  font:16px/1.53 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+  background:var(--paper);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+}
+
+button,select,input {
+  font:inherit;
+  color:inherit;
+}
+
+button,select,a,input {
+  touch-action:manipulation;
+}
+
+button,a {
+  cursor:pointer;
+}
+
+a {
+  color:var(--teal);
+  text-underline-offset:.2em;
+}
+
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible {
+  outline:3px solid #398290;
+  outline-offset:3px;
+}
+
+.mast {
+  background:#123d38;
+  color:#fff;
+  padding:19px max(5vw,24px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+.brand {
+  font:bold 20px/1.3 Georgia,serif;
+  letter-spacing:.07em;
+  color:white;
+  text-decoration:none;
+}
+
+.mast span {
+  font-size:13px;
+  color:#dfede6;
+}
+
+.shell {
+  max-width:1630px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:224px minmax(0,1fr);
+  gap:clamp(23px,3.8vw,64px);
+  padding:36px max(3.8vw,20px) 65px;
+}
+
+.rail {
+  align-self:start;
+  position:sticky;
+  top:15px;
+  max-height:calc(100vh - 30px);
+  overflow-y:auto;
+}
+
+.rail .label,.kicker {
+  display:block;
+  color:var(--teal);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+
+.rail .label {
+  margin:24px 12px 5px;
+}
+
+.rail .label:first-child {
+  margin-top:0;
+}
+
+.rail a {
+  display:block;
+  padding:7px 12px;
+  border-left:3px solid transparent;
+  text-decoration:none;
+  font-size:15px;
+  line-height:1.35;
+  color:#3f5752;
+}
+
+.rail a:hover {
+  background:#eff3ef;
+}
+
+.rail a[aria-current=page] {
+  color:var(--teal);
+  background:var(--tint);
+  border-color:var(--teal);
+  font-weight:650;
+}
+
+.mobile.field {
+  display:none;
+}
+
+.pane {
+  min-width:0;
+}
+
+h1,h2,h3,p {
+  margin:0;
+}
+
+h1,h2 {
+  font-family:var(--serif);
+  font-weight:normal;
+  letter-spacing:-.032em;
+}
+
+h1 {
+  font-size:clamp(37px,4.6vw,68px);
+  line-height:1.04;
+  max-width:1000px;
+  margin:12px 0 15px;
+}
+
+h2 {
+  font-size:clamp(25px,2.4vw,36px);
+  line-height:1.15;
+}
+
+h3 {
+  font-size:18px;
+  font-weight:650;
+  line-height:1.35;
+}
+
+.lead {
+  max-width:850px;
+  color:#465e58;
+  font-size:17px;
+  line-height:1.55;
+}
+
+.stats {
+  display:flex;
+  gap:clamp(16px,5vw,85px);
+  border-block:1px solid var(--line);
+  margin:26px 0 28px;
+  padding:17px 0;
+  flex-wrap:wrap;
+}
+
+.stat strong {
+  font:normal clamp(27px,2.9vw,42px)/1.05 var(--serif);
+  color:var(--teal);
+  display:block;
+}
+
+.stat span {
+  font-size:13px;
+  color:#4b625c;
+}
+
+.sectionhead {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:30px 0 14px;
+}
+
+.overviewtable,.static,.scientific {
+  border-collapse:collapse;
+  font-variant-numeric:tabular-nums;
+  width:100%;
+  font-size:14px;
+}
+
+.overviewtable th,.static th,.scientific th {
+  font-weight:600;
+  background:#edf2ed;
+  color:#38534d;
+}
+
+.overviewtable th,.overviewtable td,.static th,.static td,.scientific th,.scientific td {
+  text-align:left;
+  padding:9px 10px;
+  border-bottom:1px solid #dae1db;
+  vertical-align:top;
+}
+
+.overviewtable td:first-child a {
+  font-weight:650;
+}
+
+.num,.overviewtable td.num,.overviewtable th.num,.static .num,.scientific .num {
+  text-align:right;
+}
+
+.subtle,.caption,.notes,.status {
+  font-size:14px;
+  color:#536861;
+}
+
+.wrap {
+  max-width:100%;
+  overflow:auto;
+}
+
+.small {
+  font-size:13px;
+}
+
+.overviewtable .bar {
+  display:inline-block;
+  width:74px;
+  height:7px;
+  margin-left:10px;
+  background:#d9e3dd;
+  vertical-align:middle;
+}
+
+.bar i {
+  display:block;
+  background:var(--teal);
+  height:100%;
+}
+
+.toolbar,.tabs,.pager,.actionrow {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.tabs {
+  gap:0;
+  margin:25px 0 20px;
+  border-bottom:1px solid var(--line);
+}
+
+button,.linkbtn {
+  border:1px solid #b5c5bf;
+  background:#fff;
+  border-radius:4px;
+  padding:6px 12px;
+  line-height:1.5;
+  text-decoration:none;
+  color:var(--teal);
+  font-size:14px;
+}
+
+button:hover,.linkbtn:hover {
+  background:var(--tint);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:default;
+}
+
+.tabs button {
+  border:0;
+  border-bottom:3px solid transparent;
+  border-radius:0;
+  background:transparent;
+  padding:9px 19px;
+  font-size:16px;
+}
+
+.tabs button.chosen {
+  color:var(--teal);
+  border-color:var(--teal);
+  font-weight:650;
+}
+
+.plate {
+  margin:20px 0 38px;
+}
+
+.platehdr {
+  display:flex;
+  align-items:baseline;
+  gap:14px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+.kind {
+  font-weight:650;
+  font-size:12px;
+  letter-spacing:.065em;
+  text-transform:uppercase;
+  color:var(--soft);
+}
+
+.art {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:760px;
+  object-fit:contain;
+  background:white;
+  border:1px solid #dbe3dd;
+  padding:10px;
+}
+
+.artbutton {
+  display:block;
+  padding:0;
+  width:100%;
+  border:0;
+  background:transparent;
+  border-radius:0;
+  cursor:zoom-in;
+}
+
+.caption {
+  margin:10px 0;
+  line-height:1.55;
+}
+
+.source {
+  font-size:12px;
+  color:#586e66;
+  overflow-wrap:anywhere;
+  margin-top:8px;
+}
+
+.actionrow {
+  margin-top:9px;
+}
+
+.underline {
+  color:var(--teal);
+}
+
+.viewerbox {
+  margin:16px 0;
+}
+
+.picker {
+  display:grid;
+  grid-template-columns:minmax(160px,.65fr) minmax(0,1.35fr);
+  gap:12px;
+  margin:15px 0;
+}
+
+.field {
+  display:block;
+  font-size:13px;
+  font-weight:650;
+  color:#466057;
+}
+
+.field select,.field input {
+  display:block;
+  width:100%;
+  margin-top:4px;
+  font-weight:400;
+  font-size:15px;
+  border:1px solid #abbeb5;
+  border-radius:4px;
+  background:white;
+  padding:8px 10px;
+  min-width:0;
+}
+
+.tableTools {
+  margin:15px 0;
+  display:flex;
+  align-items:end;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.tableTools .field {
+  min-width:200px;
+  flex:1;
+}
+
+.scientific {
+  min-width:100%;
+  width:max-content;
+}
+
+.scientific th,.scientific td {
+  max-width:26rem;
+  overflow-wrap:anywhere;
+}
+
+.scientific thead th {
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+
+.scientific th button {
+  font:inherit;
+  font-weight:600;
+  padding:0;
+  border:none;
+  text-align:inherit;
+  background:transparent;
+}
+
+.scientific .val {
+  max-width:23rem;
+  max-height:5.2em;
+  overflow:auto;
+  line-height:1.35;
+}
+
+.datawrap {
+  max-height:580px;
+  border-top:1px solid #bfcfc5;
+  border-bottom:1px solid #bfcfc5;
+}
+
+.pager {
+  justify-content:space-between;
+  margin:9px 0;
+}
+
+.pager [aria-live] {
+  font-size:13px;
+  color:var(--soft);
+}
+
+.notes {
+  line-height:1.55;
+  margin-top:10px;
+  max-width:900px;
+}
+
+.notes p+p {
+  margin-top:6px;
+}
+
+.staticHdr {
+  margin:20px 0 10px;
+}
+
+details.note {
+  margin:18px 0;
+}
+
+details.note summary {
+  cursor:pointer;
+  color:var(--teal);
+  font-weight:600;
+}
+
+dialog {
+  border:0;
+  background:var(--paper);
+  max-width:96vw;
+  max-height:96vh;
+  width:1500px;
+  padding:12px;
+  color:var(--ink);
+}
+
+dialog::backdrop {
+  background:#122823bb;
+}
+
+.viewhdr {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:2px 6px 10px;
+}
+
+.zoomwrap {
+  overflow:auto;
+  max-height:82vh;
+  text-align:center;
+  background:white;
+}
+
+.zoomwrap img {
+  width:100%;
+  display:block;
+}
+
+.zoomwrap.detail img {
+  min-width:1450px;
+  width:150%;
+}
+
+.empty {
+  padding:1em;
+}
+
+.foot {
+  border-top:1px solid var(--line);
+  margin-top:36px;
+  padding:14px 0;
+  color:var(--soft);
+  font-size:12px;
+}
+
+.screen {
+  position:absolute;
+  left:-10000px;
+  top:auto;
+}
+
+#content {
+  scroll-margin:20px;
+}
+
+button.btnicon {
+  font-size:14px;
+}
+
+.tabs,.picker,.tableTools {
+  scroll-margin:15px;
+}
+
+@media(max-width:850px) {
+  .shell {
+    grid-template-columns:1fr;
+    padding:18px 16px 48px;
+    gap:17px;
+  }
+  .rail {
+    display:none;
+  }
+  .mobile.field {
+    display:block;
+  }
+  .mobile select {
+    max-width:100%;
+  }
+  .overviewtable .bar {
+    display:none;
+  }
+  .mast {
+    padding:14px 17px;
+  }
+  .stats {
+    margin:20px 0;
+    gap:20px;
+  }
+  .picker {
+    grid-template-columns:1fr;
+  }
+  .art {
+    padding:4px;
+  }
+  .overviewtable th,.overviewtable td {
+    padding:8px 5px;
+  }
+  .lead {
+    font-size:16px;
+  }
+  .mast span {
+    font-size:12px;
+  }
+  .overviewtable .colscope {
+    min-width:160px;
+  }
+  .tabs button {
+    padding:8px 13px;
+  }
+  .sectionhead {
+    align-items:flex-start;
+  }
+}
+
+@media print {
+  .rail,.mobile.field,.toolbar,.actionrow,.tabs,.tableTools,.picker,.pager,.foot,dialog {
+    display:none!important;
+  }
+  .shell {
+    display:block;
+    padding:0;
+  }
+  .mast {
+    color:#000;
+    background:white;
+  }
+  .brand {
+    color:#000;
+  }
+  .mast span {
+    color:#333;
+  }
+  .art {
+    max-height:80vh;
+  }
+  .plate {
+    break-inside:avoid;
+  }
+  .datawrap {
+    overflow:visible;
+    max-height:none;
+  }
+  .scientific {
+    width:100%;
+  }
+}
+</style></head><body><header class="mast"><a class="brand" href="#overview">GALLSTONEY</a><span>BARIA &amp; DIABAR &nbsp; / &nbsp; 9 December 2026</span></header><div class="shell"><nav class="rail" aria-label="Analysis sections" id="rail"></nav><label class="field mobile">Analysis section<select id="navSelect"></select></label><main id="content"><h1>Gallstone formation after bariatric surgery</h1><p>Loading the offline results atlas…</p></main></div><dialog id="modal"><div class="viewhdr"><strong id="modalTitle"></strong><div class="toolbar"><button id="zoom">Zoom in</button><button id="close">Close</button></div></div><div class="zoomwrap" id="zoomwrap"><img id="fullimg" alt=""></div></dialog><noscript>Enable JavaScript in your browser to explore the tables and figures in this file.</noscript>
